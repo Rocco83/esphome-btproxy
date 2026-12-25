@@ -1,0 +1,9 @@
+# Garage: Olimex ESP32-POE-ISO-EA (addresses in CLAUDE.local.md, not in git)
+
+substitutions:
+  name: btproxy-garage
+  friendly_name: "BT Proxy Garage"
+
+packages:
+  board: !include board-olimex-poe-iso.yaml
+  common: !include btproxy-common.yaml

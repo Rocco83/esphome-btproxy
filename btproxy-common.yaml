@@ -1,0 +1,51 @@
+# Shared by every Bluetooth proxy, whatever the board. Forwards BLE broadcasts
+# (SwitchBot meters) to HA's Bluetooth integration, which decodes them.
+
+esphome:
+  name: ${name}
+  friendly_name: ${friendly_name}
+
+logger:
+  level: DEBUG
+
+# default HA integration and OTA updater
+api:
+  # don't reboot when Home Assistant is away
+  reboot_timeout: 0s
+
+ota:
+  - platform: esphome
+
+esp32_ble_tracker:
+  scan_parameters:
+    # listen all the time; a Wi-Fi board must override this (shared radio)
+    interval: 1100ms
+    window: 1100ms
+    active: true
+
+bluetooth_proxy:
+  active: true
+
+button:
+  - platform: restart
+    name: "Restart"
+    entity_category: config
+
+text_sensor:
+  - platform: ethernet_info
+    ip_address:
+      name: "IP Address"
+      entity_category: diagnostic
+    mac_address:
+      name: "MAC Address"
+      entity_category: diagnostic
+  - platform: version
+    name: "ESPHome Version"
+    entity_category: diagnostic
+    hide_timestamp: true
+
+sensor:
+  - platform: uptime
+    name: "Uptime"
+    entity_category: diagnostic
+    update_interval: 60s

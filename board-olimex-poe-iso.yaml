@@ -1,0 +1,19 @@
+# Olimex ESP32-POE-ISO(-EA): WROOM module, 4 MB flash, Ethernet only
+
+esp32:
+  board: esp32-poe-iso
+  flash_size: 4MB
+  framework:
+    type: esp-idf
+
+ethernet:
+  type: LAN8720
+  mdc_pin: GPIO23
+  mdio_pin: GPIO18
+  clk:
+    pin: GPIO17 # WROOM only: a WROVER board needs GPIO0 here
+    mode: CLK_OUT
+  phy_addr: 0
+  power_pin:
+    number: GPIO12
+    ignore_strapping_warning: true
